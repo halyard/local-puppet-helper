@@ -95,6 +95,7 @@ unless File.exist? "#{OPT_PUPPET_BIN}/bundle"
 end
 
 debug('Checking bundled gems')
+run_or_fail('bundle update --bundler', 'Failed to update bundler')
 system('bundle check', REDIRECTS) || run_or_fail('bundle install', 'Failed to update bundle')
 
 debug('Purging puppet modules')
