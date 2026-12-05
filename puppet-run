@@ -96,7 +96,6 @@ end
 
 debug('Checking bundled gems')
 run_or_fail('bundle config set --local deployment true', 'Failed to freeze bundle')
-run_or_fail('bundle update --bundler', 'Failed to update bundler')
 run_or_fail('bundle install', 'Failed to update bundle')
 
 debug('Purging puppet modules')
